@@ -1,0 +1,57 @@
+name: Sync YouTube, Rebuild Index & Notify Subscribers
+
+on:
+  # Automatically checks YouTube & continues any queued daily email batches every hour
+  schedule:
+    - cron: "17 * * * *"
+  # Rebuilds posts.json & rss.xml whenever you add/edit a Markdown post on GitHub
+  push:
+    branches: [main, master]
+    paths:
+      - "posts/*.md"
+  # Lets you trigger a run anytime with one click in GitHub Actions
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync new YouTube videos and rebuild index
+        env:
+          YOUTUBE_HANDLE_URL: "https://www.youtube.com/@juliannaandben8770"
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/sync-youtube.mjs --sync
+
+      - name: Send Brevo email notifications (daily-batched)
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
+          BREVO_SENDER_NAME: "Ben & Julianna"
+          SITE_URL: ${{ vars.SITE_URL }}
+          BREVO_DAILY_LIMIT: "250"
+        run: node scripts/notify-brevo.mjs
+
+      - name: Commit & push changes (if any)
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add posts/ rss.xml data/
+            git commit -m "chore: sync YouTube videos, rebuild index & update email queue"
+            git push
+          else
+            echo "No changes to commit."
+          fi

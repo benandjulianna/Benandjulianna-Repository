@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update — Ben &amp; Julianna</title>
+  <meta name="description" content="An update from Ben and Julianna.">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-v2');
+        document.documentElement.dataset.theme = saved || 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body data-page="post">
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container article-wrap">
+    <a class="back-link" href="index.html">← All updates</a>
+
+    <article id="article-container" class="article-inner">
+      <p class="loading-text">Loading update…</p>
+    </article>
+
+    <section id="comments-section" class="comments-section" hidden></section>
+    <section id="post-cta" class="channel-cta" hidden></section>
+    <nav id="post-nav" class="post-nav" aria-label="Update navigation"></nav>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="site-config.js"></script>
+  <script src="assets/markdown.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ben &amp; Julianna — Updates</title>
+  <meta name="description" content="Yes, we're still alive. No, we don't have long-term plans :) Travel updates from Ben and Julianna.">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-v2');
+        document.documentElement.dataset.theme = saved || 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-photo-wrap">
+        <img id="hero-photo" class="hero-photo" src="assets/images/about-cave.jpg" alt="Ben and Julianna hiking by a rocky bluff">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Ben &amp; Julianna</p>
+        <h1 class="hero-title">Yes, we&rsquo;re still alive. No, we don&rsquo;t have long-term plans :)</h1>
+        <p class="hero-blurb">
+          Thank you, family and friends, for caring about us! This blog is for you so you can make sure we haven&rsquo;t died yet. Posts will likely be sporadic, but if you want notifications for whenever we post an update, just
+          <a class="inline-link" href="follow.html">click here</a>! If you scroll down, all of our updates and past posts are on this page, including blog posts and YouTube videos.
+        </p>
+        <div class="hero-actions">
+          <a id="hero-yt-btn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            <span>YouTube Channel</span>
+          </a>
+          <a class="btn btn-ghost" href="plan.html">Current Plan</a>
+          <a class="btn btn-ghost" href="follow.html">Follow Along</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates-feed" class="feed-section">
+      <div class="feed-controls">
+        <div>
+          <h2 class="section-title">Updates</h2>
+          <p class="section-meta" id="post-count"></p>
+        </div>
+        <label class="search-wrap" aria-label="Search updates">
+          <svg viewBox="0 0 24 24" class="icon search-icon" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search-input" type="search" placeholder="Search updates…" autocomplete="off">
+        </label>
+      </div>
+
+      <div id="feed-stream" class="feed-stream" aria-live="polite"></div>
+
+      <div id="feed-sentinel" class="feed-sentinel">
+        <p id="feed-status"></p>
+        <button id="load-more-btn" class="btn btn-ghost" type="button" hidden>Load older updates</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="site-config.js"></script>
+  <script src="assets/markdown.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

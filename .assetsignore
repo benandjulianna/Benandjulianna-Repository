@@ -1,0 +1,8 @@
+*.ps1
+README.md
+scripts/
+data/
+schema.sql
+.github/
+.git
+.gitignore

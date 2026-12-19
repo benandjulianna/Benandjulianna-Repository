@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Follow Along — Ben &amp; Julianna</title>
+  <meta name="description" content="Get email notifications or subscribe on YouTube to follow Ben and Julianna's updates.">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-v2');
+        document.documentElement.dataset.theme = saved || 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body data-page="follow">
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container follow-wrap">
+    <section class="page-head">
+      <p class="eyebrow">Stay in the Loop</p>
+      <h1 class="page-title">Follow Along</h1>
+      <p class="page-subtitle">We won&rsquo;t post too often, so instead of checking back periodically, this is how you can get notifications. Thanks for caring about us and for all your support!</p>
+    </section>
+
+    <section class="follow-grid">
+      <div class="follow-block">
+        <h2>Email Notifications</h2>
+        <p>Pop in your email and we&rsquo;ll send a quick note whenever we post a new update. No spam, no newsletters, just proof of life.</p>
+        <form id="email-notify-form" class="email-form" method="post">
+          <input id="notify-email-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Notify me</button>
+        </form>
+        <p id="email-form-status" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="follow-block">
+        <h2>YouTube Channel</h2>
+        <p>Want to see the videos that go along with our updates? Subscribe on YouTube and tap the little bell for notifications.</p>
+        <div class="hero-actions" style="margin-top:0;">
+          <a id="follow-yt-sub" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            <span>Subscribe on YouTube</span>
+          </a>
+          <a id="follow-yt-visit" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">Visit channel</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="follow-secondary">
+      <span>Use an RSS reader?</span>
+      <a class="inline-link" href="rss.xml" target="_blank" rel="noopener noreferrer">Open RSS feed</a>
+      <span>·</span>
+      <button id="copy-rss-btn" class="btn btn-ghost btn-sm" type="button">Copy RSS link</button>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="site-config.js"></script>
+  <script src="assets/markdown.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Post Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-v2');
+        document.documentElement.dataset.theme = saved || 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body data-page="admin">
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container admin-wrap">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Local Helper</p>
+        <h1 class="page-title">Post Studio</h1>
+        <p class="page-subtitle">Write a post with live preview, paste any YouTube URL, then download the <code>.md</code> file and updated <code>posts.json</code> to drop into your <code>posts/</code> folder. Everything runs locally in your browser — nothing is uploaded anywhere.</p>
+      </div>
+      <div class="admin-top-actions">
+        <button id="btn-new" class="btn btn-ghost" type="button">+ New Post</button>
+        <button id="btn-download-json" class="btn btn-ghost" type="button">Download posts.json</button>
+        <button id="btn-download-rss" class="btn btn-ghost" type="button">Download rss.xml</button>
+      </div>
+    </div>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h2 class="admin-label">Posts in Manifest (<span id="manifest-count">0</span>)</h2>
+        <div id="manifest-list" class="manifest-list"></div>
+      </aside>
+
+      <section class="admin-editor-col">
+        <div class="admin-card">
+          <div class="form-grid">
+            <label class="field span-2">
+              <span>Title *</span>
+              <input id="f-title" type="text" placeholder="My Latest Video & Notes">
+            </label>
+            <label class="field">
+              <span>Slug (filename)</span>
+              <input id="f-slug" type="text" placeholder="my-latest-video-notes">
+            </label>
+            <label class="field">
+              <span>Date *</span>
+              <input id="f-date" type="date">
+            </label>
+            <label class="field span-2">
+              <span>YouTube URL or Video ID (optional)</span>
+              <input id="f-youtube" type="text" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+              <small id="yt-status" class="field-hint"></small>
+            </label>
+            <label class="field span-2">
+              <span>Excerpt (shown on blog cards)</span>
+              <input id="f-excerpt" type="text" placeholder="A one-sentence hook summarizing this post.">
+            </label>
+            <label class="field">
+              <span>Tags (comma-separated)</span>
+              <input id="f-tags" type="text" placeholder="video, tutorial, notes">
+            </label>
+            <label class="field">
+              <span>Cover Image URL / path (optional)</span>
+              <input id="f-cover" type="text" placeholder="assets/cover.jpg">
+            </label>
+            <label class="check-field span-2">
+              <input id="f-featured" type="checkbox">
+              <span>Mark as featured post</span>
+            </label>
+          </div>
+
+          <div class="toolbar">
+            <span class="admin-label">Markdown Body</span>
+            <div class="toolbar-btns">
+              <button type="button" data-insert="## Heading">H2</button>
+              <button type="button" data-insert="**bold**">Bold</button>
+              <button type="button" data-insert="*italic*">Italic</button>
+              <button type="button" data-insert="[Link text](https://)">Link</button>
+              <button type="button" data-insert="> Quote">Quote</button>
+              <button type="button" data-insert="```&#10;code here&#10;```">Code</button>
+              <button type="button" data-insert="- Item 1&#10;- Item 2">List</button>
+            </div>
+          </div>
+          <textarea id="f-body" rows="12" placeholder="Write your post in Markdown…"></textarea>
+
+          <div class="editor-actions">
+            <button id="btn-save-manifest" class="btn btn-primary" type="button">Add / Update in Manifest</button>
+            <button id="btn-download-md" class="btn btn-ghost" type="button">Download .md File</button>
+            <button id="btn-copy-md" class="btn btn-ghost" type="button">Copy .md</button>
+            <button id="btn-delete-post" class="btn btn-danger" type="button" hidden>Remove</button>
+          </div>
+          <p id="admin-toast" class="admin-toast" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="admin-card preview-card">
+          <p class="eyebrow">Live Preview</p>
+          <div id="live-preview" class="prose"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="site-config.js"></script>
+  <script src="assets/markdown.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
