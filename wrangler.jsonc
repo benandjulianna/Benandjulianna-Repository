@@ -6,5 +6,11 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "COMMENTS_DB",
+      "database_id": "5351fdb4-d84e-4211-8f8d-eb868455784f"
+    }
+  ]
 }
