@@ -2,7 +2,11 @@
 README.md
 scripts/
 data/
+functions/
+worker.js
+wrangler.jsonc
 schema.sql
 .github/
 .git
+.gitattributes
 .gitignore
