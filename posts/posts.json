@@ -1,72 +1,74 @@
 [
-    {
-        "slug":  "christmas-card-2026",
-        "file":  "christmas-card-2026.md",
-        "title":  "2026 Christmas Card",
-        "date":  "2026-12-18",
-        "excerpt":  "We sold the house! Let\u0027s move to France! — Our 2026 Christmas card.",
-        "tags":  [
-
-                 ],
-        "youtubeId":  "",
-        "cover":  "",
-        "featured":  false,
-        "readTime":  "1 min read"
-    },
-    {
-        "slug":  "were-still-alive",
-        "file":  "were-still-alive.md",
-        "title":  "We\u0027re Still Alive (and the Blog Is Live!)",
-        "date":  "2026-12-18",
-        "excerpt":  "Still wrapping up our time in Campbell Hill before kicking off this wild adventure.",
-        "tags":  [
-
-                 ],
-        "youtubeId":  "",
-        "cover":  "",
-        "featured":  true,
-        "readTime":  "1 min read"
-    },
-    {
-        "slug":  "christmas-card-2025",
-        "file":  "christmas-card-2025.md",
-        "title":  "2025 Christmas Card",
-        "date":  "2025-12-18",
-        "excerpt":  "1½ Hour Tymespan — Our 2025 Wyrmspan Christmas card.",
-        "tags":  [
-
-                 ],
-        "youtubeId":  "",
-        "cover":  "",
-        "featured":  false,
-        "readTime":  "1 min read"
-    },
-    {
-        "slug":  "christmas-card-2024",
-        "file":  "christmas-card-2024.md",
-        "title":  "2024 Christmas Card",
-        "date":  "2024-12-18",
-        "excerpt":  "Our 2024 Wicked-themed Christmas card.",
-        "tags":  [
-
-                 ],
-        "youtubeId":  "",
-        "cover":  "assets/images/christmas-2024.jpg",
-        "featured":  false,
-        "readTime":  "1 min read"
-    },
-    {
-        "slug":  "christmas-card-2023",
-        "file":  "christmas-card-2023.md",
-        "title":  "2023 Christmas Card",
-        "date":  "2023-12-18",
-        "excerpt":  "A GALACTIC MOVE!! — Our 2023 Star Wars Christmas card.",
-        "tags":  [
-
-                 ],
-        "youtubeId":  "",
-        "cover":  "assets/images/christmas-2023-front.jpg",
-        "featured":  false,
-        "readTime":  "1 min read"
-    }
+  {
+    "slug": "christmas-card-2026",
+    "file": "christmas-card-2026.md",
+    "title": "2026 Christmas Card",
+    "date": "2026-12-18",
+    "excerpt": "We sold the house! Let's move to France! — Our 2026 Christmas card.",
+    "tags": [],
+    "youtubeId": "",
+    "cover": "",
+    "featured": false,
+    "readTime": "1 min read"
+  },
+  {
+    "slug": "were-still-alive",
+    "file": "were-still-alive.md",
+    "title": "We're Still Alive (and the Blog Is Live!)",
+    "date": "2026-12-18",
+    "excerpt": "Still wrapping up our time in Campbell Hill before kicking off this wild adventure.",
+    "tags": [],
+    "youtubeId": "",
+    "cover": "",
+    "featured": true,
+    "readTime": "1 min read"
+  },
+  {
+    "slug": "christmas-card-2025",
+    "file": "christmas-card-2025.md",
+    "title": "2025 Christmas Card",
+    "date": "2025-12-18",
+    "excerpt": "1½ Hour Tymespan — Our 2025 Wyrmspan Christmas card.",
+    "tags": [],
+    "youtubeId": "",
+    "cover": "",
+    "featured": false,
+    "readTime": "1 min read"
+  },
+  {
+    "slug": "christmas-card-2024",
+    "file": "christmas-card-2024.md",
+    "title": "2024 Christmas Card",
+    "date": "2024-12-18",
+    "excerpt": "Our 2024 Wicked-themed Christmas card.",
+    "tags": [],
+    "youtubeId": "",
+    "cover": "assets/images/christmas-2024.jpg",
+    "featured": false,
+    "readTime": "1 min read"
+  },
+  {
+    "slug": "christmas-card-2023",
+    "file": "christmas-card-2023.md",
+    "title": "2023 Christmas Card",
+    "date": "2023-12-18",
+    "excerpt": "A GALACTIC MOVE!! — Our 2023 Star Wars Christmas card.",
+    "tags": [],
+    "youtubeId": "",
+    "cover": "assets/images/christmas-2023-front.jpg",
+    "featured": false,
+    "readTime": "1 min read"
+  },
+  {
+    "slug": "2023-04-30-julianna-and-ben-s-wedding",
+    "file": "2023-04-30-julianna-and-ben-s-wedding.md",
+    "title": "Julianna and Ben's Wedding",
+    "date": "2023-04-30",
+    "excerpt": "April 30, 2022",
+    "tags": [],
+    "youtubeId": "PzcBc0geaME",
+    "cover": "",
+    "featured": false,
+    "readTime": "1 min read"
+  }
 ]
