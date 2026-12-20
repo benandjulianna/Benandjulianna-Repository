@@ -50,17 +50,8 @@ function escapeYaml(str) {
 
 async function resolveChannelId() {
   if (process.env.YOUTUBE_CHANNEL_ID) return process.env.YOUTUBE_CHANNEL_ID.trim();
-  const res = await fetch(HANDLE_URL, {
-    headers: { "User-Agent": "Mozilla/5.0" }
-  });
-  if (!res.ok) throw new Error(`Failed to fetch channel page: ${res.status}`);
-  const html = await res.text();
-  const m =
-    html.match(/"externalId":"(UC[a-zA-Z0-9_-]+)"/) ||
-    html.match(/channel_id=(UC[a-zA-Z0-9_-]+)/) ||
-    html.match(/"channelId":"(UC[a-zA-Z0-9_-]+)"/);
-  if (!m) throw new Error("Could not detect YouTube channel ID. Set YOUTUBE_CHANNEL_ID secret/env.");
-  return m[1];
+  // Known channel ID for @juliannaandben8770
+  return "UCBUnZcol_x55F9An4dRwZCg";
 }
 
 function parseFrontmatter(raw) {
@@ -161,8 +152,17 @@ async function syncYouTube() {
   const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
   console.log(`Checking YouTube feed: ${feedUrl}`);
 
-  const res = await fetch(feedUrl);
-  if (!res.ok) throw new Error(`Feed fetch failed: ${res.status}`);
+  let res;
+  try {
+    res = await fetch(feedUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
+  } catch (err) {
+    console.warn(`YouTube feed temporarily unreachable (${err.message}). Will retry next hour.`);
+    return;
+  }
+  if (!res.ok) {
+    console.warn(`YouTube feed returned HTTP ${res.status}. Will retry next hour.`);
+    return;
+  }
   const xml = await res.text();
 
   const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
