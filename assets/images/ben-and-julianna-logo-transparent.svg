@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <!-- Mountain and sun mark (transparent background, #c98349) -->
+  <path d="M84 212 126 142l26.5 41.5 18.5-26.5L224 212H84Z"
+        fill="none" stroke="#c98349" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="197" cy="110" r="13" fill="none" stroke="#c98349" stroke-width="11"/>
+  <!-- Text (#c98349) -->
+  <text x="278" y="192"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="112"
+        font-weight="600"
+        letter-spacing="-2"
+        fill="#c98349">Ben &amp; Julianna</text>
+</svg>
