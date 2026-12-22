@@ -1,4 +1,5 @@
 *.ps1
+*.bat
 README.md
 scripts/
 data/
@@ -6,6 +7,8 @@ functions/
 worker.js
 wrangler.jsonc
 schema.sql
+admin.html
+assets/admin.js
 .github/
 .git
 .gitattributes

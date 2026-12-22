@@ -115,7 +115,6 @@
           <a href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="follow.html">Follow Along</a>
           <a href="rss.xml">RSS</a>
-          <a href="admin.html">Post Studio</a>
         </div>
       </div>
     `;
