@@ -15,7 +15,13 @@ function json(data, status = 200) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.BREVO_API_KEY || !env.BREVO_LIST_ID) {
-    return json({ error: "Email signups aren't connected to Brevo yet." }, 503);
+    const missing = [];
+    if (!env.BREVO_API_KEY) missing.push("BREVO_API_KEY");
+    if (!env.BREVO_LIST_ID) missing.push("BREVO_LIST_ID");
+    return json(
+      { error: `Email signups are missing runtime setting: ${missing.join(", ")}.` },
+      503
+    );
   }
 
   let payload;
