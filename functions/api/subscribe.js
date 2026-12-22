@@ -60,5 +60,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true });
   }
 
-  return json({ error: "Could not sign you up right now. Please try again." }, 502);
+  return json(
+    {
+      error: `Brevo error (${res.status}): ${err.message || err.code || "Could not sign you up right now."}`
+    },
+    502
+  );
 }
